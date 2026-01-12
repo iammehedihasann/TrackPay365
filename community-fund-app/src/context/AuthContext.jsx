@@ -10,7 +10,7 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   // Fallback admin list (add your admin emails here)
-  const adminEmails = ["admin@gmail.com"];
+  const adminEmails = ["mehedi@gmail.com", "riad@gmail.com", "nirob@gmail.com"];
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
