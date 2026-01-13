@@ -18,14 +18,27 @@ export const AuthProvider = ({ children }) => {
         const ref = doc(db, "users", firebaseUser.uid);
         const snap = await getDoc(ref);
 
-        const fallbackRole = adminEmails.includes(firebaseUser.email)
-          ? "admin"
-          : "member";
+        // Priority: 1. Check adminEmails list first, 2. Then Firestore role, 3. Default to member
+        let userRole = "member";
+        
+        // First priority: Check if email is in admin list
+        if (adminEmails.includes(firebaseUser.email)) {
+          userRole = "admin";
+          console.log("✅ Admin role assigned from email list:", firebaseUser.email);
+        } 
+        // Second priority: Check Firestore document
+        else if (snap.exists() && snap.data().role) {
+          userRole = snap.data().role;
+          console.log("📄 Role from Firestore:", userRole, "for", firebaseUser.email);
+        }
+        // Default: member (already set above)
+
+        console.log("👤 User role set:", { email: firebaseUser.email, role: userRole });
 
         setUser({
           uid: firebaseUser.uid,
           email: firebaseUser.email,
-          role: snap.exists() ? snap.data().role : fallbackRole,
+          role: userRole,
         });
       } else {
         setUser(null);

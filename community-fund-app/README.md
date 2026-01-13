@@ -149,6 +149,22 @@ Role: Admin
 Email: admin@test.com
 Password: 123456
 ```
+## 🚀 Deployment
+
+This project can be deployed on:
+- **Vercel** (Recommended) - Best for React/Vite apps
+- **Firebase Hosting** - Same ecosystem as Firebase services
+- **Netlify** - Alternative to Vercel
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
+
+### Quick Deploy to Vercel:
+```bash
+npm i -g vercel
+cd community-fund-app
+vercel
+```
+
 ## 🧩 Future Improvements
 
 - **Backend integration (Node.js / Express)**
